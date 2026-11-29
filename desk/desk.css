@@ -171,3 +171,14 @@ footer{background:#060b14;padding:3rem 4rem;display:flex;justify-content:space-b
   footer{flex-direction:column;gap:1.5rem;text-align:center;padding:2.5rem 1.2rem}
   .footer-links{flex-wrap:wrap;justify-content:center}
 }
+
+/* ── STORY LAYERS ── */
+.layer{margin-top:1.8rem}
+.layer h4{margin-top:0 !important}
+.layer-in-plain-english{background:var(--cream);border-left:2px solid var(--gold);padding:1.6rem 1.8rem;margin:2rem 0}
+.layer-in-plain-english p{font-size:1.05rem}
+.layer-in-plain-english p:last-child{margin-bottom:0}
+.layer-why-it-matters ul{padding-left:0;list-style:none}
+.layer-why-it-matters li{padding:0.7rem 0;border-bottom:0.5px solid var(--cream-dark);margin:0}
+.layer-why-it-matters li:last-child{border-bottom:none}
+@media(max-width:900px){.layer-in-plain-english{padding:1.2rem}}
