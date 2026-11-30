@@ -193,3 +193,8 @@ footer{background:#060b14;padding:3rem 4rem;display:flex;justify-content:space-b
 .kind-switch input:checked + span{border-color:var(--gold);color:var(--navy);background:rgba(201,168,76,0.08)}
 .kind-switch input:focus-visible + span{outline:1px solid var(--gold)}
 .tag.question{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+
+/* ── LINKEDIN CONVERSATION ── */
+.linkedin-cta .discussion-inner{text-align:left}
+.linkedin-cta .btn-primary{margin-top:0.5rem}
+.linkedin-cta .fine{margin-top:1.2rem}
