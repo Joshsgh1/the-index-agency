@@ -8,7 +8,7 @@ create table if not exists public.profiles (
   display_name text not null check (char_length(display_name) between 1 and 80),
   role         text check (char_length(role) <= 80),
   firm         text check (char_length(firm) <= 80),
-  category     text check (category in ('Fund manager','Financial adviser','Allocator or LP','Analyst or researcher','Founder','Other')),
+  category     text check (category in ('Fund manager','Financial adviser','Allocator or LP','Analyst or researcher','Founder','Student','Other')),
   avatar_url   text,
   is_banned    boolean not null default false,
   created_at   timestamptz not null default now()
@@ -22,6 +22,7 @@ create table if not exists public.comments (
   body        text not null check (char_length(body) between 1 and 4000),
   asset_class text check (asset_class in ('Rates','Equities','Credit','FX','Commodities','Private markets','Multi asset','Macro')),
   story       smallint check (story between 1 and 20),
+  kind        text not null default 'comment' check (kind in ('comment','question')),
   status      text not null default 'visible' check (status in ('visible','hidden')),
   created_at  timestamptz not null default now()
 );
@@ -49,7 +50,7 @@ revoke all on public.profiles, public.comments, public.votes, public.reports fro
 grant select on public.profiles, public.comments, public.votes to anon, authenticated;
 grant insert (id, display_name, role, firm, category, avatar_url) on public.profiles to authenticated;
 grant update (display_name, role, firm, category, avatar_url) on public.profiles to authenticated;
-grant insert (brief_slug, parent_id, body, asset_class, story) on public.comments to authenticated;
+grant insert (brief_slug, parent_id, body, asset_class, story, kind) on public.comments to authenticated;
 grant delete on public.comments to authenticated;
 grant insert (comment_id) on public.votes to authenticated;
 grant delete on public.votes to authenticated;

@@ -41,7 +41,7 @@
         var uid = user && user.id;
         return Promise.all([
           sb.from('comments')
-            .select('id,parent_id,body,asset_class,story,created_at,author_id,profiles(display_name,role,firm,category,avatar_url),votes(count)')
+            .select('id,parent_id,body,asset_class,story,kind,created_at,author_id,profiles!comments_author_id_fkey(display_name,role,firm,category,avatar_url),votes(count)')
             .eq('brief_slug', slug).then(ok),
           uid ? sb.from('votes').select('comment_id').eq('user_id', uid).then(ok) : Promise.resolve([])
         ]).then(function (r) {
@@ -49,7 +49,7 @@
           r[1].forEach(function (v) { mine[v.comment_id] = true; });
           return r[0].map(function (c) {
             return {
-              id: c.id, parent_id: c.parent_id, body: c.body, asset_class: c.asset_class, story: c.story,
+              id: c.id, parent_id: c.parent_id, body: c.body, asset_class: c.asset_class, story: c.story, kind: c.kind,
               created_at: c.created_at, own: c.author_id === uid, author: c.profiles || {},
               votes: (c.votes && c.votes[0] && c.votes[0].count) || 0, voted: !!mine[c.id]
             };
@@ -59,7 +59,7 @@
       add: function (c) {
         return sb.from('comments').insert({
           brief_slug: c.slug, parent_id: c.parent_id || null, body: c.body,
-          asset_class: c.asset_class || null, story: c.story || null
+          asset_class: c.asset_class || null, story: c.story || null, kind: c.kind || 'comment'
         }).then(ok);
       },
       remove: function (id) { return sb.from('comments').delete().eq('id', id).then(ok); },
@@ -97,7 +97,7 @@
         return Promise.resolve(d.comments.filter(function (c) { return c.brief_slug === slug; }).map(function (c) {
           var voters = d.votes[c.id] || {};
           return {
-            id: c.id, parent_id: c.parent_id, body: c.body, asset_class: c.asset_class, story: c.story,
+            id: c.id, parent_id: c.parent_id, body: c.body, asset_class: c.asset_class, story: c.story, kind: c.kind,
             created_at: c.created_at, own: c.author_id === uid, author: d.profiles[c.author_id] || {},
             votes: Object.keys(voters).length, voted: !!voters[uid]
           };
@@ -105,7 +105,7 @@
       },
       add: function (c) {
         d.comments.push({ id: Date.now(), brief_slug: c.slug, parent_id: c.parent_id || null, body: c.body,
-          asset_class: c.asset_class || null, story: c.story || null, author_id: d.user.id,
+          asset_class: c.asset_class || null, story: c.story || null, kind: c.kind || 'comment', author_id: d.user.id,
           created_at: new Date().toISOString() });
         return done();
       },
@@ -228,10 +228,19 @@
       if (!body) return;
       var btn = $('c-submit');
       btn.disabled = true;
-      store.add({ slug: slug, body: body, asset_class: $('c-asset').value, story: +$('c-story').value || null })
-        .then(function () { $('c-body').value = ''; state.sort = 'new'; syncSort(); return load(); })
+      var kind = document.querySelector('input[name="c-kind"]:checked').value;
+      store.add({ slug: slug, body: body, asset_class: $('c-asset').value, story: +$('c-story').value || null, kind: kind })
+        .then(function () { $('c-body').value = ''; state.sort = kind === 'question' ? 'questions' : 'new'; syncSort(); return load(); })
         .catch(showError)
         .then(function () { btn.disabled = false; });
+    });
+
+    var PLACEHOLDER = {
+      comment: $('c-body').placeholder,
+      question: 'What would you like explained? No question is too basic. For example: why do bond prices fall when interest rates rise?'
+    };
+    document.querySelectorAll('input[name="c-kind"]').forEach(function (r) {
+      r.addEventListener('change', function () { $('c-body').placeholder = PLACEHOLDER[r.value]; });
     });
 
     document.querySelectorAll('.sort button').forEach(function (b) {
@@ -265,15 +274,22 @@
       var all = state.comments;
       var top = all.filter(function (c) { return !c.parent_id; });
       if (state.asset) top = top.filter(function (c) { return (c.asset_class || 'General') === state.asset; });
-      top.sort(state.sort === 'top'
-        ? function (a, b) { return b.votes - a.votes || new Date(b.created_at) - new Date(a.created_at); }
-        : function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
+      function replies(c) { return all.filter(function (r) { return r.parent_id === c.id; }).length; }
+      if (state.sort === 'questions') {
+        top = top.filter(function (c) { return c.kind === 'question'; });
+        top.sort(function (a, b) { return (replies(a) > 0) - (replies(b) > 0) || new Date(b.created_at) - new Date(a.created_at); });
+      } else {
+        top.sort(state.sort === 'top'
+          ? function (a, b) { return b.votes - a.votes || new Date(b.created_at) - new Date(a.created_at); }
+          : function (a, b) { return new Date(b.created_at) - new Date(a.created_at); });
+      }
 
       var count = document.querySelector('[data-comment-count]');
       if (count) count.textContent = all.length ? plural(all.length, 'comment') + ', join the discussion' : 'Join the discussion';
 
       if (!top.length) {
-        thread.appendChild(el('p', 'empty', all.length ? 'No comments in this asset class yet.' : 'No comments yet. Start the discussion.'));
+        thread.appendChild(el('p', 'empty', state.sort === 'questions' ? 'No questions yet. Ask the first one.'
+          : all.length ? 'No comments in this asset class yet.' : 'No comments yet. Start the discussion.'));
         return;
       }
       top.forEach(function (c) {
@@ -301,6 +317,7 @@
       n.appendChild(head);
 
       var tags = el('div', 'c-tags');
+      if (c.kind === 'question') tags.appendChild(el('span', 'tag question', 'Question'));
       if (a.category) tags.appendChild(el('span', 'tag cat', a.category));
       if (c.asset_class) tags.appendChild(el('span', 'tag', c.asset_class));
       if (c.story && storyTitle(c.story)) tags.appendChild(el('span', 'tag', storyTitle(c.story)));
@@ -320,7 +337,7 @@
       acts.appendChild(up);
 
       if (!isReply) {
-        var rep = el('button', '', 'Reply');
+        var rep = el('button', '', c.kind === 'question' ? 'Answer' : 'Reply');
         rep.addEventListener('click', function () { if (requireAuth()) toggleReply(n, c); });
         acts.appendChild(rep);
       }
@@ -348,14 +365,14 @@
       var existing = node.querySelector(':scope > .reply-box');
       if (existing) { existing.remove(); return; }
       var box = el('form', 'reply-box');
-      var ta = el('textarea'); ta.rows = 3; ta.maxLength = 4000; ta.required = true; ta.placeholder = 'Reply to ' + (parent.author.display_name || 'this comment');
+      var ta = el('textarea'); ta.rows = 3; ta.maxLength = 4000; ta.required = true; ta.placeholder = (parent.kind === 'question' ? 'Answer ' : 'Reply to ') + (parent.author.display_name || 'this comment');
       var go = el('button', 'btn-primary', 'Reply'); go.type = 'submit';
       box.appendChild(ta); box.appendChild(go);
       box.addEventListener('submit', function (e) {
         e.preventDefault();
         if (!ta.value.trim()) return;
         go.disabled = true;
-        store.add({ slug: slug, parent_id: parent.id, body: ta.value.trim(), asset_class: parent.asset_class, story: parent.story })
+        store.add({ slug: slug, parent_id: parent.id, body: ta.value.trim(), asset_class: parent.asset_class, story: parent.story, kind: 'comment' })
           .then(load).catch(showError);
       });
       node.insertBefore(box, node.querySelector('.replies'));

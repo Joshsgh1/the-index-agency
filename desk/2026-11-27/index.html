@@ -175,8 +175,17 @@
 <section class="discussion" id="discussion" data-brief="2026-11-27">
   <div class="discussion-inner">
     <p class="eyebrow">The discussion</p>
-    <h2>What does this mean <em>for your book?</em></h2>
-    <p class="discussion-intro">Fund managers, advisers and allocators read the same news and reach different conclusions. Say how you read it: the asset class, the process, the positioning question it raises. Sign in with LinkedIn so everyone knows who is talking.</p>
+    <h2>What does this <em>really mean?</em></h2>
+    <p class="discussion-intro">Fund managers, advisers and allocators read the same news and reach different conclusions. Say how you read it. New to finance? Ask a question, and the people who do this for a living can answer it. Everyone signs in with LinkedIn, so you always know who is talking.</p>
+
+    <div class="guidelines">
+      <p class="eyebrow">House rules</p>
+      <ol>
+        <li>Explain, never advise. Talk about how markets work, not what anyone should buy or sell.</li>
+        <li>Your views are your own, not your firm's. Nothing confidential or non public, ever.</li>
+        <li>Every question is welcome. Answer the way you would want to be answered when you started.</li>
+      </ol>
+    </div>
 
     <div class="desk-banner" id="desk-banner" hidden></div>
 
@@ -187,6 +196,10 @@
       </div>
       <form class="composer-form" id="composer-form" hidden>
         <div class="composer-who" id="composer-who"></div>
+        <div class="kind-switch" role="radiogroup" aria-label="Post type">
+          <label><input type="radio" name="c-kind" value="comment" checked /><span>Share a view</span></label>
+          <label><input type="radio" name="c-kind" value="question" /><span>Ask a question</span></label>
+        </div>
         <textarea id="c-body" maxlength="4000" rows="4" placeholder="How do you read it? What does it change for rates, equities, credit or your own process?" required></textarea>
         <div class="composer-row">
           <label>Asset class<select id="c-asset"><option value="">General</option><option>Rates</option><option>Equities</option><option>Credit</option><option>FX</option><option>Commodities</option><option>Private markets</option><option>Multi asset</option><option>Macro</option></select></label>
@@ -199,7 +212,7 @@
 
     <div class="thread-tools">
       <div class="sort" role="tablist">
-        <button data-sort="top" class="on">Top</button><button data-sort="new">Newest</button>
+        <button data-sort="top" class="on">Top</button><button data-sort="new">Newest</button><button data-sort="questions">Questions</button>
       </div>
       <select id="filter-asset" aria-label="Filter by asset class"><option value="">All asset classes</option><option value="General">General</option><option>Rates</option><option>Equities</option><option>Credit</option><option>FX</option><option>Commodities</option><option>Private markets</option><option>Multi asset</option><option>Macro</option></select>
     </div>
@@ -217,7 +230,7 @@
     <label>Firm<input id="p-firm" maxlength="80" placeholder="Leave blank to show Independent" /></label>
     <label>You are<select id="p-cat" required>
       <option>Fund manager</option><option>Financial adviser</option><option>Allocator or LP</option>
-      <option>Analyst or researcher</option><option>Founder</option><option>Other</option>
+      <option>Analyst or researcher</option><option>Founder</option><option>Student</option><option>Other</option>
     </select></label>
     <label class="check"><input type="checkbox" id="p-ack" required />My comments are my own personal views, not investment advice, and will never contain confidential or non public information.</label>
     <div class="modal-actions"><button type="button" class="btn-text" id="p-cancel">Cancel</button><button class="btn-primary" type="submit">Save and continue</button></div>

@@ -182,3 +182,14 @@ footer{background:#060b14;padding:3rem 4rem;display:flex;justify-content:space-b
 .layer-why-it-matters li{padding:0.7rem 0;border-bottom:0.5px solid var(--cream-dark);margin:0}
 .layer-why-it-matters li:last-child{border-bottom:none}
 @media(max-width:900px){.layer-in-plain-english{padding:1.2rem}}
+
+/* ── COMMUNITY: house rules, post type, questions ── */
+.guidelines{background:var(--white);border-left:2px solid var(--gold);padding:1.3rem 1.6rem;margin-bottom:1.5rem}
+.guidelines ol{padding-left:1.1rem}
+.guidelines li{font-size:0.88rem;line-height:1.65;color:#555;margin-bottom:0.35rem}
+.kind-switch{display:flex;gap:0.5rem;margin-bottom:0.8rem;flex-wrap:wrap}
+.kind-switch input{position:absolute;opacity:0;pointer-events:none}
+.kind-switch span{display:inline-block;padding:0.5rem 1rem;border:0.5px solid var(--cream-dark);font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);cursor:pointer;transition:all 0.2s}
+.kind-switch input:checked + span{border-color:var(--gold);color:var(--navy);background:rgba(201,168,76,0.08)}
+.kind-switch input:focus-visible + span{outline:1px solid var(--gold)}
+.tag.question{background:var(--gold);color:var(--navy);border-color:var(--gold)}
