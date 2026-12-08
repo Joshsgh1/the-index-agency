@@ -96,9 +96,11 @@
     /* ── ABOUT STORY CAROUSEL ── */
     .story{margin:0.5rem 0 2.5rem}
     .story-stage{display:grid;min-height:15rem}
-    .chapter{grid-area:1/1;align-self:start;opacity:0;visibility:hidden;transform:translateY(22px);transition:opacity 0.7s ease,transform 0.9s cubic-bezier(0.16,1,0.3,1),visibility 0s linear 0.9s}
-    .chapter.is-active{opacity:1;visibility:visible;transform:none;transition:opacity 0.8s ease 0.25s,transform 1s cubic-bezier(0.16,1,0.3,1) 0.25s,visibility 0s}
-    .chapter.is-leaving{transform:translateY(-18px)}
+    .chapter{grid-area:1/1;align-self:start;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity 0.45s ease,transform 0.6s cubic-bezier(0.16,1,0.3,1),visibility 0s linear 0.6s}
+    .chapter.is-active{opacity:1;visibility:visible;transform:none;transition:opacity 0.45s ease 0.15s,transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.15s,visibility 0s}
+    .chapter.is-leaving{transform:translateY(-12px)}
+    .chapter-text .ch{opacity:0;filter:blur(3px);transition:opacity 0.3s ease,filter 0.3s ease}
+    .chapter.typing .chapter-text .ch{opacity:1;filter:none;transition-delay:calc(var(--i) * 16ms + 0.2s)}
     .about-text .section-eyebrow{color:var(--gold)}
     .about-text .chapter-label{font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem !important}
     .chapter-label span{font-family:'Cormorant Garamond',serif;font-size:1.3rem;letter-spacing:0;margin-right:0.5rem;font-variant-numeric:lining-nums}
@@ -109,22 +111,22 @@
     .story-bar::after{content:'';position:absolute;inset:-8px 0}
     .story-bar span{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gold)}
     .story-bar.done span{width:100%}
-    .story-bar.is-active span{animation:storyFill 7s linear forwards}
+    .story-bar.is-active span{animation:storyFill 5s linear forwards}
     .story-paused .story-bar.is-active span{animation-play-state:paused}
     @keyframes storyFill{from{width:0}to{width:100%}}
     .chapter .trust-chain span,.chapter .trust-chain i{color:var(--muted);transition:color 0.5s ease}
     .chapter.is-active .trust-chain span,.chapter.is-active .trust-chain i{color:var(--gold)}
     .chapter.is-active .trust-chain span:last-child{color:var(--navy);font-weight:500}
-    .chapter.is-active .trust-chain > :nth-child(1){transition-delay:0.90s}
-    .chapter.is-active .trust-chain > :nth-child(2){transition-delay:1.10s}
-    .chapter.is-active .trust-chain > :nth-child(3){transition-delay:1.30s}
-    .chapter.is-active .trust-chain > :nth-child(4){transition-delay:1.50s}
-    .chapter.is-active .trust-chain > :nth-child(5){transition-delay:1.70s}
-    .chapter.is-active .trust-chain > :nth-child(6){transition-delay:1.90s}
-    .chapter.is-active .trust-chain > :nth-child(7){transition-delay:2.10s}
-    .chapter.is-active .trust-chain > :nth-child(8){transition-delay:2.30s}
-    .chapter.is-active .trust-chain > :nth-child(9){transition-delay:2.50s}
-    @media(prefers-reduced-motion:reduce){.chapter,.chapter.is-active{transition:none}.story-bar.is-active span{animation-duration:12s}}
+    .chapter.is-active .trust-chain > :nth-child(1){transition-delay:calc(var(--td) + 0.00s)}
+    .chapter.is-active .trust-chain > :nth-child(2){transition-delay:calc(var(--td) + 0.15s)}
+    .chapter.is-active .trust-chain > :nth-child(3){transition-delay:calc(var(--td) + 0.30s)}
+    .chapter.is-active .trust-chain > :nth-child(4){transition-delay:calc(var(--td) + 0.45s)}
+    .chapter.is-active .trust-chain > :nth-child(5){transition-delay:calc(var(--td) + 0.60s)}
+    .chapter.is-active .trust-chain > :nth-child(6){transition-delay:calc(var(--td) + 0.75s)}
+    .chapter.is-active .trust-chain > :nth-child(7){transition-delay:calc(var(--td) + 0.90s)}
+    .chapter.is-active .trust-chain > :nth-child(8){transition-delay:calc(var(--td) + 1.05s)}
+    .chapter.is-active .trust-chain > :nth-child(9){transition-delay:calc(var(--td) + 1.20s)}
+    @media(prefers-reduced-motion:reduce){.chapter,.chapter.is-active,.chapter-text .ch{transition:none !important;filter:none}.chapter-text .ch{opacity:1}}
 
     /* ── ABOUT TRUST STATEMENT ── */
     .trust{border-left:2px solid var(--gold);padding:0.4rem 0 0.4rem 1.5rem;margin:2rem 0 2.2rem}
@@ -1249,13 +1251,35 @@
   (function(){
     var s=document.getElementById('story'); if(!s)return;
     var ch=s.querySelectorAll('.chapter'), bars=s.querySelectorAll('.story-bar'), cur=0, started=false;
+    var PER_CHAR=16, HOLD=2400;
+    // wrap every letter so it can be typed in
+    ch.forEach(function(c){
+      var t=c.querySelector('.chapter-text'), n=0;
+      (function wrap(node){
+        Array.prototype.slice.call(node.childNodes).forEach(function(k){
+          if(k.nodeType===3){
+            var f=document.createDocumentFragment();
+            k.textContent.split('').forEach(function(x){var sp=document.createElement('span');sp.className='ch';sp.style.setProperty('--i',n++);sp.textContent=x;f.appendChild(sp)});
+            node.replaceChild(f,k);
+          } else if(k.nodeType===1) wrap(k);
+        });
+      })(t);
+      var typeMs=n*PER_CHAR+200;
+      c.style.setProperty('--td',typeMs+'ms');
+      c.dataset.ms=typeMs+HOLD;
+    });
+    function play(i){
+      var c=ch[i]; c.classList.remove('typing'); void c.offsetWidth; c.classList.add('typing');
+      var sp=bars[i].querySelector('span'); sp.style.animationDuration=c.dataset.ms+'ms';
+      bars.forEach(function(b,k){b.classList.remove('is-active');b.classList.toggle('done',k<i);void b.offsetWidth});
+      bars[i].classList.add('is-active');
+    }
     function show(n){
-      ch[cur].classList.remove('is-active'); ch[cur].classList.add('is-leaving');
-      var old=ch[cur]; setTimeout(function(){old.classList.remove('is-leaving')},900);
+      var old=ch[cur]; old.classList.remove('is-active','typing'); old.classList.add('is-leaving');
+      setTimeout(function(){old.classList.remove('is-leaving')},600);
       cur=(n+ch.length)%ch.length;
       ch[cur].classList.add('is-active');
-      bars.forEach(function(b,i){b.classList.remove('is-active');b.classList.toggle('done',i<cur);void b.offsetWidth});
-      bars[cur].classList.add('is-active');
+      play(cur);
     }
     bars.forEach(function(b,i){
       b.addEventListener('click',function(){show(i)});
@@ -1263,7 +1287,7 @@
     });
     s.addEventListener('mouseenter',function(){s.classList.add('story-paused')});
     s.addEventListener('mouseleave',function(){s.classList.remove('story-paused')});
-    function start(){if(started)return;started=true;bars[0].classList.add('is-active')}
+    function start(){if(started)return;started=true;play(0)}
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){
         if(e.isIntersecting){start();s.classList.remove('story-paused')}else if(started){s.classList.add('story-paused')}
