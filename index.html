@@ -76,11 +76,12 @@
     .section-title em{font-style:italic}
 
     /* ── ABOUT ── */
-    .about{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;background:var(--cream)}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start;background:var(--cream)}
+    .about-side{position:sticky;top:7rem;margin-top:3.2rem}
     .about-text p{font-size:1rem;line-height:1.9;color:#444;margin-bottom:1.2rem;font-weight:300}
     .about-pull{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-style:italic;font-weight:300;color:var(--navy);line-height:1.4;border-left:2px solid var(--gold);padding-left:1.5rem;margin:2rem 0}
     .about-creds{display:flex;gap:2rem;margin-top:2rem}
-    .cred-val{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--navy);font-weight:600}
+    .cred-val{font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--navy);font-weight:600;font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}
     .cred-name{font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted)}
     .about-card{background:var(--navy);padding:2.5rem}
     .about-card-title{font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:var(--white);font-weight:300;margin-bottom:1.5rem;border-bottom:0.5px solid var(--border);padding-bottom:1rem}
@@ -88,6 +89,44 @@
     .aci:last-child{border-bottom:none}
     .aci-l{font-size:0.8rem;color:rgba(255,255,255,0.5)}
     .aci-r{font-size:0.85rem;color:var(--gold-light)}
+
+
+
+    /* ── ABOUT TRUST STATEMENT ── */
+    .trust{border-left:2px solid var(--gold);padding:0.4rem 0 0.4rem 1.5rem;margin:2rem 0 2.2rem}
+    .about-text .trust-line{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:300;line-height:1.4;color:var(--navy);margin:0 0 0.6rem !important;opacity:0;transform:translateY(14px);transition:opacity 0.8s ease,transform 0.9s cubic-bezier(0.16,1,0.3,1)}
+    .trust-line em{font-style:italic;color:var(--gold)}
+    .trust-in .trust-line{opacity:1;transform:none}
+    .trust-in .trust-line:nth-child(2){transition-delay:0.45s}
+    .trust-chain{display:flex;flex-wrap:wrap;align-items:center;gap:0.55rem;margin-top:1.2rem}
+    .trust-chain span{font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);transition:color 0.5s ease}
+    .trust-chain i{font-size:0.8rem;color:rgba(201,168,76,0.35);transition:color 0.5s ease}
+    .trust-in .trust-chain span,.trust-in .trust-chain i{color:var(--gold)}
+    .trust-in .trust-chain span:last-child{color:var(--navy);font-weight:500}
+    .trust-in .trust-chain > :nth-child(1){transition-delay:0.90s}
+    .trust-in .trust-chain > :nth-child(2){transition-delay:1.08s}
+    .trust-in .trust-chain > :nth-child(3){transition-delay:1.26s}
+    .trust-in .trust-chain > :nth-child(4){transition-delay:1.44s}
+    .trust-in .trust-chain > :nth-child(5){transition-delay:1.62s}
+    .trust-in .trust-chain > :nth-child(6){transition-delay:1.80s}
+    .trust-in .trust-chain > :nth-child(7){transition-delay:1.98s}
+    .trust-in .trust-chain > :nth-child(8){transition-delay:2.16s}
+    .trust-in .trust-chain > :nth-child(9){transition-delay:2.34s}
+
+    /* ── ABOUT JOURNEY ── */
+    .journey{grid-column:1/-1;margin-top:1rem;padding-top:3rem;border-top:0.5px solid rgba(10,15,30,0.12)}
+    .journey-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;position:relative;margin-top:1.5rem}
+    .journey-line{position:absolute;top:6px;left:6px;right:6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1.6s cubic-bezier(0.16,1,0.3,1) 0.2s}
+    .journey-in .journey-line{transform:scaleX(1)}
+    .journey-step{position:relative;opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.85s cubic-bezier(0.16,1,0.3,1)}
+    .journey-in .journey-step{opacity:1;transform:none}
+    .journey-in .journey-step:nth-child(3){transition-delay:0.35s}
+    .journey-in .journey-step:nth-child(4){transition-delay:0.7s}
+    .journey-dot{width:13px;height:13px;border-radius:50%;background:var(--cream);border:1px solid var(--gold);position:relative;z-index:1;margin-bottom:1.4rem;transition:background 0.4s 0.9s}
+    .journey-in .journey-dot{background:var(--gold)}
+    .journey-num{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:0.6rem;font-variant-numeric:lining-nums}
+    .journey-title{font-family:'Cormorant Garamond',serif;font-size:1.35rem;color:var(--navy);margin-bottom:0.6rem}
+    .journey-desc{font-size:0.88rem;color:#666;line-height:1.75;font-weight:300}
 
     /* ── SERVICES ── */
     .services{background:var(--white)}
@@ -355,6 +394,9 @@
       .hero{grid-template-columns:1fr}
       .hero-right{padding:0 2rem 4rem}
       .about,.compliance,.desk-teaser{grid-template-columns:1fr;gap:2rem}
+      .about-side{position:static;margin-top:0}
+      .about-text .trust-line{font-size:1.35rem}
+      .about-creds{flex-wrap:wrap;gap:1.5rem}
       .desk-teaser-card{padding:1.6rem}
       .services-grid,.packages-grid{grid-template-columns:1fr}
       .packages{padding:4rem 1.5rem}
@@ -362,6 +404,11 @@
       .pkg-card{border-right:none;border-bottom:0.5px solid rgba(201,168,76,0.15)}
       .process-steps{grid-template-columns:1fr 1fr}
       .team{padding:4rem 1.5rem 0}
+      .journey-steps{grid-template-columns:1fr;gap:2.2rem}
+      .journey-line{top:6px;bottom:6px;left:6px;right:auto;width:1px;height:auto;transform:scaleY(0);transform-origin:top}
+      .journey-in .journey-line{transform:scaleY(1)}
+      .journey-step{padding-left:2.2rem}
+      .journey-dot{position:absolute;left:0;top:4px;margin:0}
       .team-head{grid-template-columns:1fr;gap:1rem}
       .team-stats{grid-template-columns:1fr}
       .team-stat{border-right:none;margin-right:0;border-bottom:0.5px solid rgba(10,15,30,0.12);padding:2rem 0}
@@ -430,17 +477,24 @@
   <div class="about-text reveal">
     <p class="section-eyebrow">Our Story</p>
     <h2 class="section-title">Bridging the gap between <em>finance and storytelling</em></h2>
-    <p>I have been creating content since before university, long before it was a career path anyone in finance took seriously. Throughout my time at UCL and into my career in financial services, I kept that creative instinct alive.</p>
-    <p>Working inside the industry, I saw something no one was addressing: the most interesting people in the world, fund partners, founders, dealmakers, were completely invisible to wider audiences. Meanwhile those audiences were hungry for exactly that kind of authentic, behind the scenes content.</p>
-    <div class="about-pull">"The finance world is living some of the most compelling stories imaginable. Almost none of it is visible."</div>
-    <p>So I built The Index Agency. The only personal brand agency in the UK built specifically for financial services professionals.</p>
+    <p>I have been creating content since before university, long before it was a career path anyone in finance took seriously. Through UCL and into a career in financial services, that creative instinct never switched off.</p>
+    <p>Working inside the industry, I noticed something nobody was addressing. Some of the most knowledgeable people in finance, financial advisers, investment managers and portfolio managers, were almost invisible online. At the same time, a growing audience was hungry for exactly the kind of insight only they could give.</p>
+    <p>Our content team has already seen what happens when an industry wakes up to video. They made short form and long form content for some of the best known names in AI and software, including VEED, Synthesia and ElevenLabs, generating more than 25 million views. In those companies, video became the way people discovered new products, founders became familiar faces, and complex technology was explained in under a minute.</p>
+    <p>Finance is next. In an era of digitalisation and AI, clients and investors look people up online long before they pick up the phone. And when someone chooses who manages their money, trust comes first.</p>
+    <div class="trust" id="trust">
+      <p class="trust-line">Trust comes from familiarity. Familiarity comes from being visible.</p>
+      <p class="trust-line">More trust brings more clients. More clients bring more revenue. <em>It compounds.</em></p>
+      <div class="trust-chain" aria-hidden="true"><span>Visibility</span><i class="ti ti-arrow-right"></i><span>Familiarity</span><i class="ti ti-arrow-right"></i><span>Trust</span><i class="ti ti-arrow-right"></i><span>Clients</span><i class="ti ti-arrow-right"></i><span>Revenue</span></div>
+    </div>
+    <p>That is why the views matter. For a fund manager or adviser, the same visibility that built audiences of millions keeps existing clients close, brings new ones through the door and turns into deal flow. It all starts with being seen as the right person to look after someone's wealth.</p>
+    <p>So I built The Index Agency, the only personal brand agency in the UK built specifically for financial services professionals. We bring the craft that helped AI and software brands grow, adapted to the credibility and compliance standards that finance demands. The professionals who build a strong presence now are the ones clients will trust in the years to come.</p>
     <div class="about-creds">
-      <div><div class="cred-val">UCL</div><div class="cred-name">Educated</div></div>
-      <div><div class="cred-val">Third Bridge</div><div class="cred-name">Industry background</div></div>
-      <div><div class="cred-val">14,000+</div><div class="cred-name">Followers built</div></div>
+      <div><div class="cred-val">25M+</div><div class="cred-name">Views generated by our content team</div></div>
+      <div><div class="cred-val">15M</div><div class="cred-name">Views for VEED</div></div>
+      <div><div class="cred-val">10M</div><div class="cred-name">Views for Synthesia</div></div>
     </div>
   </div>
-  <div class="reveal">
+  <div class="reveal about-side">
     <div class="about-card">
       <div class="about-card-title">Why personal brand matters in finance</div>
       <div class="aci"><span class="aci-l">Deal flow source</span><span class="aci-r">Founders choose investors they follow</span></div>
@@ -448,6 +502,15 @@
       <div class="aci"><span class="aci-l">Talent attraction</span><span class="aci-r">Culture beats headhunters</span></div>
       <div class="aci"><span class="aci-l">Thought leadership</span><span class="aci-r">Expertise at scale, not just in rooms</span></div>
       <div class="aci"><span class="aci-l">Legacy</span><span class="aci-r">Decades of knowledge, preserved</span></div>
+    </div>
+  </div>
+  <div class="journey" id="journey">
+    <p class="section-eyebrow">From software to finance</p>
+    <div class="journey-steps">
+      <div class="journey-line"></div>
+      <div class="journey-step"><div class="journey-dot"></div><div class="journey-num">01</div><div class="journey-title">Where we started</div><div class="journey-desc">Years of making content, alongside a career inside financial services, showed how few finance voices were being heard.</div></div>
+      <div class="journey-step"><div class="journey-dot"></div><div class="journey-num">02</div><div class="journey-title">What AI and software taught us</div><div class="journey-desc">In AI and software, short form video turned complex products into stories people wanted to watch, and founders into familiar faces.</div></div>
+      <div class="journey-step"><div class="journey-dot"></div><div class="journey-num">03</div><div class="journey-title">Why finance, why now</div><div class="journey-desc">The same shift is reaching finance. We bring that craft to financial advisers, investment managers and portfolio managers, with compliance review built into every piece.</div></div>
     </div>
   </div>
 </section>
@@ -1141,6 +1204,17 @@
       io.unobserve(e.target);
     })},{threshold:0.35});
     stats.forEach(function(s){io.observe(s)});
+  })();
+</script>
+
+<script>
+  (function(){
+    var t=document.getElementById('trust');
+    if(t){if('IntersectionObserver' in window){var it=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){t.classList.add('trust-in');it.disconnect()}})},{threshold:0.4});it.observe(t)}else t.classList.add('trust-in')}
+    var j=document.getElementById('journey'); if(!j)return;
+    if(!('IntersectionObserver' in window)){j.classList.add('journey-in');return}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){j.classList.add('journey-in');io.disconnect()}})},{threshold:0.3});
+    io.observe(j);
   })();
 </script>
 
