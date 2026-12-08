@@ -1223,16 +1223,22 @@
     function count(el){
       // geometric ticker: 1, 2, 3 ... 100 ... 10,000 ... all the way to the full figure
       var to=+el.dataset.to,start=null,dur=2800,fmt=function(v){return v.toLocaleString('en-GB')};
-      function step(t){if(!start)start=t;var p=Math.min((t-start)/dur,1),e=1-Math.pow(1-p,2);el.textContent=fmt(p<1?Math.max(1,Math.floor(Math.pow(to,e))):to);if(p<1)requestAnimationFrame(step)}
-      el.textContent='0';
-      requestAnimationFrame(step);
+      cancelAnimationFrame(el._raf);
+      function step(t){if(!start)start=t;var p=Math.min((t-start)/dur,1),e=1-Math.pow(1-p,2);el.textContent=fmt(p<1?Math.max(1,Math.floor(Math.pow(to,e))):to);if(p<1)el._raf=requestAnimationFrame(step)}
+      el.textContent='1';
+      el._raf=requestAnimationFrame(step);
     }
     if(!('IntersectionObserver' in window)){stats.forEach(function(s){s.classList.add('stat-in')});return}
+    // replays every time the stats scroll back into view
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
-      if(!e.isIntersecting)return;
-      var i=[].indexOf.call(stats,e.target);
-      setTimeout(function(){e.target.classList.add('stat-in');count(e.target.querySelector('.count'))},i*150);
-      io.unobserve(e.target);
+      var s=e.target,c=s.querySelector('.count'),i=[].indexOf.call(stats,s);
+      clearTimeout(s._t);
+      if(e.isIntersecting){
+        s._t=setTimeout(function(){s.classList.add('stat-in');count(c)},i*150);
+      } else {
+        cancelAnimationFrame(c._raf);
+        c.textContent='1';
+      }
     })},{threshold:0.35});
     stats.forEach(function(s){io.observe(s)});
   })();
