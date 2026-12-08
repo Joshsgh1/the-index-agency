@@ -401,9 +401,9 @@
     .team-stat{padding:2.5rem 2rem 2.5rem 0;border-right:0.5px solid rgba(10,15,30,0.12);margin-right:2rem;opacity:0;transform:translateY(32px);transition:opacity 0.75s ease,transform 0.95s cubic-bezier(0.16,1,0.3,1)}
     .team-stat:last-child{border-right:none;margin-right:0}
     .team-stat.stat-in{opacity:1;transform:none}
-    .stat-val{font-family:'Cormorant Garamond',serif;font-size:5rem;font-weight:300;line-height:1;color:var(--navy);margin-bottom:0.8rem;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1}
+    .stat-val{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,3.6vw,3.9rem);font-weight:300;line-height:1;color:var(--navy);margin-bottom:0.8rem;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1}
     .stat-val em{font-style:italic;color:var(--gold)}
-    .team-stat:first-child .stat-val{font-size:6.5rem}
+    .team-stat:first-child .stat-val{font-size:clamp(2.8rem,4.6vw,5rem)}
     .stat-bar{height:1px;background:var(--gold);width:0;margin-bottom:1rem;transition:width 1.4s cubic-bezier(0.16,1,0.3,1) 0.3s}
     .stat-in .stat-bar{width:60px}
     .stat-label{font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);line-height:1.6}
@@ -450,7 +450,7 @@
       .team-head{grid-template-columns:1fr;gap:1rem}
       .team-stats{grid-template-columns:1fr}
       .team-stat{border-right:none;margin-right:0;border-bottom:0.5px solid rgba(10,15,30,0.12);padding:2rem 0}
-      .stat-val,.team-stat:first-child .stat-val{font-size:4rem}
+      .stat-val,.team-stat:first-child .stat-val{font-size:clamp(2.4rem,11vw,3.4rem)}
       .logo-strip{margin:0 -1.5rem}
       .lg-item{height:24px;padding:0 2.2rem}
       nav{padding:1rem 1.5rem}
@@ -599,9 +599,9 @@
     <p class="team-p reveal">Every short form and long form piece we produce is led by our in house content team. Before joining us, the team created video for some of the best known names in AI and creative technology, including VEED, Synthesia and ElevenLabs. Now that same craft goes into telling your story.</p>
   </div>
   <div class="team-stats">
-    <div class="team-stat"><div class="stat-val"><span class="count" data-to="25">0</span><em>M</em></div><div class="stat-bar"></div><div class="stat-label"><strong>Views generated</strong><br>for the brands our team has worked with</div></div>
-    <div class="team-stat"><div class="stat-val"><span class="count" data-to="15">0</span><em>M</em></div><div class="stat-bar"></div><div class="stat-label"><strong>Views for VEED</strong><br>the online video editor</div></div>
-    <div class="team-stat"><div class="stat-val"><span class="count" data-to="10">0</span><em>M</em></div><div class="stat-bar"></div><div class="stat-label"><strong>Views for Synthesia</strong><br>the AI video platform</div></div>
+    <div class="team-stat"><div class="stat-val"><span class="count" data-to="25000000">25,000,000</span></div><div class="stat-bar"></div><div class="stat-label"><strong>Views generated</strong><br>for the brands our team has worked with</div></div>
+    <div class="team-stat"><div class="stat-val"><span class="count" data-to="15000000">15,000,000</span></div><div class="stat-bar"></div><div class="stat-label"><strong>Views for VEED</strong><br>the online video editor</div></div>
+    <div class="team-stat"><div class="stat-val"><span class="count" data-to="10000000">10,000,000</span></div><div class="stat-bar"></div><div class="stat-label"><strong>Views for Synthesia</strong><br>the AI video platform</div></div>
   </div>
   <p class="team-worked">Our in house content team has <span>worked with</span></p>
   <div class="logo-strip" aria-label="Brands our in house content team has worked with: VEED, Synthesia, ElevenLabs, Wonder Studios, AdManage and Trakyo">
@@ -1221,11 +1221,13 @@
   (function(){
     var stats=document.querySelectorAll('.team-stat');
     function count(el){
-      var to=+el.dataset.to,start=null,dur=1600;
-      function step(t){if(!start)start=t;var p=Math.min((t-start)/dur,1);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step)}
+      // geometric ticker: 1, 2, 3 ... 100 ... 10,000 ... all the way to the full figure
+      var to=+el.dataset.to,start=null,dur=2800,fmt=function(v){return v.toLocaleString('en-GB')};
+      function step(t){if(!start)start=t;var p=Math.min((t-start)/dur,1),e=1-Math.pow(1-p,2);el.textContent=fmt(p<1?Math.max(1,Math.floor(Math.pow(to,e))):to);if(p<1)requestAnimationFrame(step)}
+      el.textContent='0';
       requestAnimationFrame(step);
     }
-    if(!('IntersectionObserver' in window)){stats.forEach(function(s){s.classList.add('stat-in');s.querySelector('.count').textContent=s.querySelector('.count').dataset.to});return}
+    if(!('IntersectionObserver' in window)){stats.forEach(function(s){s.classList.add('stat-in')});return}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting)return;
       var i=[].indexOf.call(stats,e.target);
