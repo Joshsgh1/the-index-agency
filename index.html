@@ -100,7 +100,7 @@
     .chapter.is-active{opacity:1;visibility:visible;transform:none;transition:opacity 0.45s ease 0.15s,transform 0.6s cubic-bezier(0.16,1,0.3,1) 0.15s,visibility 0s}
     .chapter.is-leaving{transform:translateY(-12px)}
     .chapter-text .ch{opacity:0;filter:blur(3px);transition:opacity 0.3s ease,filter 0.3s ease}
-    .chapter.typing .chapter-text .ch{opacity:1;filter:none;transition-delay:calc(var(--i) * 16ms + 0.2s)}
+    .chapter.typing .chapter-text .ch{opacity:1;filter:none;transition-delay:calc(var(--i) * 11ms + 0.2s)}
     .about-text .section-eyebrow{color:var(--gold)}
     .about-text .chapter-label{font-size:0.72rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem !important}
     .chapter-label span{font-family:'Cormorant Garamond',serif;font-size:1.3rem;letter-spacing:0;margin-right:0.5rem;font-variant-numeric:lining-nums}
@@ -1259,7 +1259,7 @@
   (function(){
     var s=document.getElementById('story'); if(!s)return;
     var ch=s.querySelectorAll('.chapter'), bars=s.querySelectorAll('.story-bar'), cur=0, started=false;
-    var PER_CHAR=16, HOLD=2400;
+    var PER_CHAR=11, HOLD_BASE=800, HOLD_PER_WORD=50; // hold scales with reading length
     // wrap every letter so it can be typed in
     ch.forEach(function(c){
       var t=c.querySelector('.chapter-text'), n=0;
@@ -1274,7 +1274,8 @@
       })(t);
       var typeMs=n*PER_CHAR+200;
       c.style.setProperty('--td',typeMs+'ms');
-      c.dataset.ms=typeMs+HOLD;
+      var words=t.textContent.trim().split(/\s+/).length;
+      c.dataset.ms=typeMs+HOLD_BASE+words*HOLD_PER_WORD;
     });
     function play(i){
       var c=ch[i]; c.classList.remove('typing'); void c.offsetWidth; c.classList.add('typing');
